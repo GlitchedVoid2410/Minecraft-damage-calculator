@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Minecraft Damage Calculator</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+<h1 class="h1"><i>Minecraft Damage Calculator</i></h1>
+
+<!-- INPUTS -->
+<div class="container">
+
+    <div class="section">
+        <h2>Weapon(mat)</h2>
+
+        <label>Weapon</label>
+        <select id="weapon">
+            <option value="sword">Sword</option>
+            <option value="axe">Axe</option>
+            <option value="fist">Fist</option>
+        </select>
+
+        <label>Material</label>
+        <select id="material">
+            <option value="wood">Wood</option>
+            <option value="gold">Gold</option>
+            <option value="stone">Stone</option>
+            <option value="copper">Copper</option>
+            <option value="iron">Iron</option>
+            <option value="diamond">Diamond</option>
+            <option value="netherite">Netherite</option>
+        </select>
+
+        <label>Critical</label>
+        <input type="checkbox" id="critical">
+    </div>
+
+    <div class="section">
+        <h2>Enchant</h2>
+
+        <label>Type</label>
+        <select id="enchantment">
+            <option value="none">None</option>
+            <option value="sharpness">Sharpness</option>
+            <option value="bane">Bane</option>
+            <option value="smite">Smite</option>
+        </select>
+
+        <label>Level</label>
+        <select id="enchantLevel">
+            <option value="0">0</option>
+            <option value="1">I</option>
+            <option value="2">II</option>
+            <option value="3">III</option>
+            <option value="4">IV</option>
+            <option value="5">V</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <h2>Misc</h2>
+
+        <label>Strength</label>
+        <select id="strength">
+            <option value="0">None</option>
+            <option value="1">I</option>
+            <option value="2">II</option>
+        </select>
+
+        <label>Weakness</label>
+        <input type="checkbox" id="weakness">
+    </div>
+
+</div>
+
+<!-- ARMOR -->
+<div class="container">
+
+    <div class="section">
+        <h2>Helmet</h2>
+        <label>Material</label>
+        <select id="head">
+            <option value="0">None</option>
+            <option value="1">Leather</option>
+            <option value="2">Gold</option>
+            <option value="2">Copper</option>
+            <option value="2">Chain</option>
+            <option value="2">Iron</option>
+            <option value="3" data-toughness="2">Diamond</option>
+            <option value="3" data-toughness="3">Netherite</option>
+        </select>
+
+        <label>Protection</label>
+        <select id="proth">
+            <option value="0">0</option>
+            <option value="1">I</option>
+            <option value="2">II</option>
+            <option value="3">III</option>
+            <option value="4">IV</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <h2>Chestplate</h2>
+        <label>Material</label>
+        <select id="chest">
+            <option value="0">None</option>
+            <option value="3">Leather</option>
+            <option value="3">Gold</option>
+            <option value="5">Copper</option>
+            <option value="5">Chain</option>
+            <option value="6">Iron</option>
+            <option value="8" data-toughness="2">Diamond</option>
+            <option value="8" data-toughness="3">Netherite</option>
+        </select>
+
+        <label>Protection</label>
+        <select id="protc">
+            <option value="0">0</option>
+            <option value="1">I</option>
+            <option value="2">II</option>
+            <option value="3">III</option>
+            <option value="4">IV</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <h2>Leggings</h2>
+        <label>Material</label>
+        <select id="leggings">
+            <option value="0">None</option>
+            <option value="2">Leather</option>
+            <option value="3">Gold</option>
+            <option value="4">Copper</option>
+            <option value="4">Chain</option>
+            <option value="5">Iron</option>
+            <option value="6" data-toughness="2">Diamond</option>
+            <option value="6" data-toughness="3">Netherite</option>
+        </select>
+
+        <label>Protection</label>
+        <select id="protl">
+            <option value="0">0</option>
+            <option value="1">I</option>
+            <option value="2">II</option>
+            <option value="3">III</option>
+            <option value="4">IV</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <h2>Boots</h2>
+        <label>Material</label>
+        <select id="boots">
+            <option value="0">None</option>
+            <option value="1">Leather</option>
+            <option value="1">Gold</option>
+            <option value="1">Copper</option>
+            <option value="1">Chain</option>
+            <option value="2">Iron</option>
+            <option value="3" data-toughness="2">Diamond</option>
+            <option value="3" data-toughness="3">Netherite</option>
+        </select>
+
+        <label>Protection</label>
+        <select id="protb">
+            <option value="0">0</option>
+            <option value="1">I</option>
+            <option value="2">II</option>
+            <option value="3">III</option>
+            <option value="4">IV</option>
+        </select>
+    </div>
+
+    <div class="section">
+        <h2>Resistance</h2>
+        <label>Effect</label>
+        <select id="resistance">
+            <option value="0">None</option>
+            <option value="1">I</option>
+            <option value="2">II</option>
+            <option value="3">III</option>
+            <option value="4">IV</option>
+        </select>
+    </div>
+
+</div>
+
+<!-- BUTTON -->
+<div class="calc-wrapper">
+    <button id="calculate">Calculate Damage</button>
+</div>
+
+<!-- OUTPUT -->
+<div class="outputs">
+
+    <div class="action-box">
+        <div class="result-box">
+            <h3>Damage</h3>
+            <p id="result">0</p>
+        </div>
+    </div>
+
+    <div class="action-box">
+        <div class="result-box">
+            <h3>After Armor</h3>
+            <p id="resultRed">0</p>
+        </div>
+    </div>
+
+    <div class="action-box">
+        <div class="result-box">
+            <h3>After Resistance</h3>
+            <p id="resultRes">0</p>
+        </div>
+    </div>
+
+    <div class="action-box">
+        <div class="result-box">
+            <h3>Hits:</h3>
+            <p id="normHits">0</p>
+        </div>
+    </div>
+
+    <div class="action-box">
+        <div class="result-box">
+            <h3>Hits:</h3>
+            <p id="protHits">0</p>
+        </div>
+    </div>
+
+    <div class="action-box">
+        <div class="result-box">
+            <h3>Hits:</h3>
+            <p id="resHits">0</p>
+        </div>
+    </div>
+
+</div>
+
+<script src="Main.js"></script>
+</body>
+</html>
